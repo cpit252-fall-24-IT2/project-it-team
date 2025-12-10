@@ -1,24 +1,49 @@
-Problem Description:
+# SmartExpenseTracker
 
-Many people struggle to keep track of their daily expenses and understand their spending habits. Without a proper tracking tool, it becomes difficult to control budgets, save money, or analyze where most of the spending goes.
+A simple Java application that helps users calculate, store, and display their daily and monthly expenses.  
+The system provides an easy interface to add new expense records, filter them, save notes, and manage the remaining balance.
 
-This project aims to solve this issue by developing a desktop application that allows users to record, categorize, and summarize their expenses easily.
-The app will display a clear breakdown of spending by category (e.g., Food, Transportation, Bills) and help users visualize their financial behavior.
+---
 
-Platform: Desktop Application (JavaFX)
+## Features
+- Add and store new expense records.
+- Display all expenses in a clear interface.
+- Filter expenses by category or date.
+- Save notes and summaries using a Singleton note writer.
+- Track remaining balance and savings.
+- GUI built with Java Swing.
 
-Technology Stack: Language: Java
+---
 
-Framework: JavaFX
 
-IDE: IntelliJ IDEA
+## Design Patterns Used in SmartExpenseTracker
 
-Design Patterns to be Used:
+### 1) Singleton Pattern
+**Where it was used:**  
+- Used in the `NoteWriter` class to ensure that only one instance handles writing notes to the file.  
+This prevents multiple objects from writing simultaneously and keeps file writing consistent.
 
-Singleton Pattern
-Factory Pattern
-Strategy Pattern
+---
 
-Anticipated Deliverables:
-Executable (.jar) file.
-Source Code
+### 2) Builder Pattern
+**Where it was used:**  
+- Used (implicitly or explicitly) in the construction of `DailyRecord` objects.  
+The class includes multiple fields (amount, category, date, note), which makes it suitable for a builder-style creation pattern.  
+This allows clean and flexible creation of expense records without needing many constructors.
+
+---
+
+### 3) Strategy Pattern
+**Where it was used:**  
+- Implemented in the `RecordFilter` class to support different filtering strategies—such as filtering by category or date.  
+This lets the program switch between filtering methods without modifying the main logic.
+
+**LLM Usage Disclosure:**  
+AI assistance (ChatGPT) was used to help design and implement parts of the graphical user interface (GUI), as well as to provide guidance during the creation of the `RecordFilter` class and its filtering logic. All generated content was reviewed, modified, and approved by the development team.
+
+
+## License
+The primary purpose of this project is to practice and demonstrate the use of software design patterns in an educational context.
+
+
+##  Contribution Statement
